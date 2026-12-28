@@ -1,0 +1,64 @@
+{
+  "workflow_id": "9889489e-466d-4a0f-bdcd-600b253a314f",
+  "run_id": "20260324-134220-cf846c80",
+  "owner_id": "1",
+  "status": "completed",
+  "started_at": "2026-03-24T13:42:20.032785+00:00",
+  "llm_usage_totals": {
+    "input_tokens": 481,
+    "output_tokens": 197,
+    "total_tokens": 678,
+    "models_seen": [
+      "openai:gpt-4o"
+    ]
+  },
+  "nodes": {
+    "customCodeNode-api": {
+      "status": "completed",
+      "node_type": "customCodeNode",
+      "started_at": "2026-03-24T13:42:20.036386+00:00",
+      "completed_at": "2026-03-24T13:42:21.427424+00:00",
+      "telemetry": {
+        "node_type": "customCodeNode",
+        "duration_ms": 1389.13,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "54eb83ce3dd346199d325e72a109d781"
+      },
+      "output_ref": "workflows/9889489e-466d-4a0f-bdcd-600b253a314f/20260324-134220-cf846c80/customCodeNode-api/output.txt"
+    },
+    "agentNode-explain-api": {
+      "status": "completed",
+      "node_type": "agentNode",
+      "started_at": "2026-03-24T13:42:21.430154+00:00",
+      "completed_at": "2026-03-24T13:42:28.420632+00:00",
+      "telemetry": {
+        "node_type": "agentNode",
+        "duration_ms": 6988.46,
+        "llm_usage": {
+          "input_tokens": 481,
+          "output_tokens": 197,
+          "total_tokens": 678,
+          "model": "openai:gpt-4o"
+        },
+        "guardrail_events": [],
+        "trace_id": "54eb83ce3dd346199d325e72a109d781"
+      },
+      "output_ref": "workflows/9889489e-466d-4a0f-bdcd-600b253a314f/20260324-134220-cf846c80/agentNode-explain-api/output.txt"
+    },
+    "outputFileNode-api": {
+      "status": "completed",
+      "node_type": "outputFileNode",
+      "started_at": "2026-03-24T13:42:28.427493+00:00",
+      "completed_at": "2026-03-24T13:42:28.430854+00:00",
+      "telemetry": {
+        "node_type": "outputFileNode",
+        "duration_ms": 1.77,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "54eb83ce3dd346199d325e72a109d781"
+      },
+      "output_ref": "workflows/9889489e-466d-4a0f-bdcd-600b253a314f/20260324-134220-cf846c80/outputFileNode-api/output.txt"
+    }
+  }
+}

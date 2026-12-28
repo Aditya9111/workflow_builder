@@ -1,0 +1,84 @@
+[
+  {
+    "text": "Our product, Acme Analytics, is a cloud-based analytics platform used by small and medium businesses.\nIt provides interactive dashboards, scheduled reports, and real-time alerts.\n\nAcme Analytics integrates with popular data sources such as PostgreSQL, MySQL, BigQuery, and CSV files in S3.\nUsers can define custom metrics, build charts, and share dashboards with their teams.\n\nThe pricing model is subscription-based with three tiers:\n- Starter: up to 5 users and basic dashboards.\n- Growth: up to 25 users, scheduled reports, and API access.\n- Enterprise: unlimited users, SSO/SAML, dedicated support, and custom SLAs.\n\nTo investigate performance issues, Acme Analytics provides a query profiler and slow-query logs.\nAdmins can view which dashboards are consuming the most resources and optimize the",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "collection": "docs_v2",
+      "source": "local_docs"
+    }
+  },
+  {
+    "text": " slow-query logs.\nAdmins can view which dashboards are consuming the most resources and optimize them accordingly.\n\nSecurity features include role-based access control, audit logs, and optional IP allowlisting.\nCustomer data is encrypted at rest and in transit, and the service is regularly penetration-tested.",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "collection": "docs_v2",
+      "source": "local_docs"
+    }
+  },
+  {
+    "text": "Our product, Acme Analytics, is a cloud-based analytics platform used by small and medium businesses.\nIt provides interactive dashboards, scheduled reports, and real-time alerts.\n\nAcme Analytics integrates with popular data sources such as PostgreSQL, MySQL, BigQuery, and CSV files in S3.\nUsers can define custom metrics, build charts, and share dashboards with their teams.\n\nThe pricing model is subscription-based with three tiers:\n- Starter: up to 5 users and basic dashboards.\n- Growth: up to 25 users, scheduled reports, and API access.\n- Enterprise: unlimited users, SSO/SAML, dedicated support, and custom SLAs.\n\nTo investigate performance issues, Acme Analytics provides a query profiler and slow-query logs.\nAdmins can view which dashboards are consuming the most resources and optimize the",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "collection": "docs_v2",
+      "source": "local_docs"
+    }
+  },
+  {
+    "text": " slow-query logs.\nAdmins can view which dashboards are consuming the most resources and optimize them accordingly.\n\nSecurity features include role-based access control, audit logs, and optional IP allowlisting.\nCustomer data is encrypted at rest and in transit, and the service is regularly penetration-tested.",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "collection": "docs_v2",
+      "source": "local_docs"
+    }
+  },
+  {
+    "text": "Our product, Acme Analytics, is a cloud-based analytics platform used by small and medium businesses.\nIt provides interactive dashboards, scheduled reports, and real-time alerts.\n\nAcme Analytics integrates with popular data sources such as PostgreSQL, MySQL, BigQuery, and CSV files in S3.\nUsers can define custom metrics, build charts, and share dashboards with their teams.\n\nThe pricing model is subscription-based with three tiers:\n- Starter: up to 5 users and basic dashboards.\n- Growth: up to 25 users, scheduled reports, and API access.\n- Enterprise: unlimited users, SSO/SAML, dedicated support, and custom SLAs.\n\nTo investigate performance issues, Acme Analytics provides a query profiler and slow-query logs.\nAdmins can view which dashboards are consuming the most resources and optimize the",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "collection": "docs_v2",
+      "source": "local_docs"
+    }
+  },
+  {
+    "text": " slow-query logs.\nAdmins can view which dashboards are consuming the most resources and optimize them accordingly.\n\nSecurity features include role-based access control, audit logs, and optional IP allowlisting.\nCustomer data is encrypted at rest and in transit, and the service is regularly penetration-tested.",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "collection": "docs_v2",
+      "source": "local_docs"
+    }
+  },
+  {
+    "text": "Our product, Acme Analytics, is a cloud-based analytics platform used by small and medium businesses.\nIt provides interactive dashboards, scheduled reports, and real-time alerts.\n\nAcme Analytics integrates with popular data sources such as PostgreSQL, MySQL, BigQuery, and CSV files in S3.\nUsers can define custom metrics, build charts, and share dashboards with their teams.\n\nThe pricing model is subscription-based with three tiers:\n- Starter: up to 5 users and basic dashboards.\n- Growth: up to 25 users, scheduled reports, and API access.\n- Enterprise: unlimited users, SSO/SAML, dedicated support, and custom SLAs.\n\nTo investigate performance issues, Acme Analytics provides a query profiler and slow-query logs.\nAdmins can view which dashboards are consuming the most resources and optimize the",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "source_path": "upstream/inputNode-rag-docs.txt",
+      "corpus_mode": "upstream_only",
+      "chunk_index": 0,
+      "total_chunks": 2,
+      "collection": "docs_v2",
+      "source_kind": "upstream",
+      "source": "local_docs"
+    }
+  },
+  {
+    "text": " slow-query logs.\nAdmins can view which dashboards are consuming the most resources and optimize them accordingly.\n\nSecurity features include role-based access control, audit logs, and optional IP allowlisting.\nCustomer data is encrypted at rest and in transit, and the service is regularly penetration-tested.",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "source_path": "upstream/inputNode-rag-docs.txt",
+      "corpus_mode": "upstream_only",
+      "chunk_index": 1,
+      "total_chunks": 2,
+      "collection": "docs_v2",
+      "source_kind": "upstream",
+      "source": "local_docs"
+    }
+  }
+]

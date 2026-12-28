@@ -1,0 +1,86 @@
+workflow:
+  workflow_id: workflow_guardrails_local_001
+  created_at: 2026-04-07T10:00:00.000Z
+  guardrailsProfile: ""
+  execution_config:
+    input_config:
+      node_id: inputNode-guardrails-local
+      inputs:
+        type: local text
+        local_path: ./test_data/guardrails_input.txt
+      customcode_config: {}
+      agent_config: {}
+      output_config:
+        - {}
+
+  nodes:
+    - id: inputNode-guardrails-local
+      type: inputNode
+      position: { x: 100, y: 120 }
+      data:
+        label: Input Text
+        configured: true
+        inputData:
+          format: text
+          sourceType: local
+          local_path: ./test_data/guardrails_input.txt
+        draggable: true
+
+    - id: agentNode-guardrails-review
+      type: agentNode
+      position: { x: 420, y: 120 }
+      data:
+        label: Guarded Agent
+        configured: true
+        customAgentConfig:
+          role: "Compliance reviewer"
+          goal: "Summarize the incoming content safely."
+          taskDescription: "Return a concise summary and include action items."
+          expectedOutput: "Short summary text."
+          verbose: true
+          systemPromptPrefix: "Follow enterprise safety policy."
+          sectionedSystemPrompt: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        guardrails:
+          input:
+            maxInputBytes: 1200
+            onInputTooLarge: truncate
+            blockPatterns:
+              - "(?i)DROP\\s+TABLE"
+            patternAction: block
+            piiRedactPatterns:
+              - "\\b\\d{3}-\\d{2}-\\d{4}\\b"   # SSN style
+              - "(?i)api[_-]?key\\s*[:=]\\s*\\S+"
+          output:
+            maxOutputChars: 350
+            onOutputTooLarge: truncate
+            blockPatterns:
+              - "(?i)password\\s*[:=]\\s*\\S+"
+            patternAction: warn
+        draggable: true
+
+    - id: outputFileNode-guardrails-local
+      type: outputFileNode
+      position: { x: 760, y: 120 }
+      data:
+        label: Output File
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/guardrails_local_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-guardrails-input-agent
+      source: inputNode-guardrails-local
+      target: agentNode-guardrails-review
+
+    - id: edge-guardrails-agent-output
+      source: agentNode-guardrails-review
+      target: outputFileNode-guardrails-local

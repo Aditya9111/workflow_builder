@@ -1,0 +1,52 @@
+workflow:
+  workflow_id: workflow_rag_ingest_example
+  created_at: 2026-03-08T12:00:00.000Z
+  execution_config:
+    input_config:
+      node_id: inputNode-rag-docs
+      inputs:
+        type: local file
+        local_path: ./test_data/docs.txt
+      customcode_config: {}
+      agent_config:
+        agents: []
+      output_config:
+        - {}
+
+  nodes:
+    # 1) Read documents from a local file
+    - id: inputNode-rag-docs
+      type: inputNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: RAG Input (docs)
+        configured: true
+        inputData:
+          format: text
+          sourceType: local
+          local_path: ./test_data/docs.txt
+        draggable: true
+
+    # 2) Ingest into vector store
+    - id: ragIngestNode-docs
+      type: ragIngestNode
+      position:
+        x: 400
+        y: 100
+      data:
+        label: RAG Ingest (docs)
+        configured: true
+        ragIngestConfig:
+          collection: docs_v2
+          chunkSize: 800
+          chunkOverlap: 100
+          metadata:
+            source: local_docs
+        draggable: true
+
+  edges:
+    - id: edge-input-to-ragIngest
+      source: inputNode-rag-docs
+      target: ragIngestNode-docs

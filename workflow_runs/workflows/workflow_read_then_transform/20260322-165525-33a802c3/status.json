@@ -1,0 +1,78 @@
+{
+  "workflow_id": "workflow_read_then_transform",
+  "run_id": "20260322-165525-33a802c3",
+  "owner_id": "1",
+  "status": "completed",
+  "started_at": "2026-03-22T16:55:25.168251+00:00",
+  "llm_usage_totals": {
+    "input_tokens": 231,
+    "output_tokens": 129,
+    "total_tokens": 360,
+    "models_seen": [
+      "openai:gpt-4o"
+    ]
+  },
+  "nodes": {
+    "inputNode-local-001": {
+      "status": "completed",
+      "node_type": "inputNode",
+      "started_at": "2026-03-22T16:55:25.170924+00:00",
+      "completed_at": "2026-03-22T16:55:25.173331+00:00",
+      "telemetry": {
+        "node_type": "inputNode",
+        "duration_ms": 0.83,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "62eea061be924a9ca705b1b64a15f296"
+      },
+      "output_ref": "workflows/workflow_read_then_transform/20260322-165525-33a802c3/inputNode-local-001/output.txt"
+    },
+    "customCodeNode-transform-001": {
+      "status": "completed",
+      "node_type": "customCodeNode",
+      "started_at": "2026-03-22T16:55:25.180005+00:00",
+      "completed_at": "2026-03-22T16:55:25.186889+00:00",
+      "telemetry": {
+        "node_type": "customCodeNode",
+        "duration_ms": 5.38,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "62eea061be924a9ca705b1b64a15f296"
+      },
+      "output_ref": "workflows/workflow_read_then_transform/20260322-165525-33a802c3/customCodeNode-transform-001/output.txt"
+    },
+    "agentNode-explain-transform": {
+      "status": "completed",
+      "node_type": "agentNode",
+      "started_at": "2026-03-22T16:55:25.190765+00:00",
+      "completed_at": "2026-03-22T16:55:32.646116+00:00",
+      "telemetry": {
+        "node_type": "agentNode",
+        "duration_ms": 7453.74,
+        "llm_usage": {
+          "input_tokens": 231,
+          "output_tokens": 129,
+          "total_tokens": 360,
+          "model": "openai:gpt-4o"
+        },
+        "guardrail_events": [],
+        "trace_id": "62eea061be924a9ca705b1b64a15f296"
+      },
+      "output_ref": "workflows/workflow_read_then_transform/20260322-165525-33a802c3/agentNode-explain-transform/output.txt"
+    },
+    "outputFileNode-transform-001": {
+      "status": "completed",
+      "node_type": "outputFileNode",
+      "started_at": "2026-03-22T16:55:32.648560+00:00",
+      "completed_at": "2026-03-22T16:55:32.652550+00:00",
+      "telemetry": {
+        "node_type": "outputFileNode",
+        "duration_ms": 2.25,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "62eea061be924a9ca705b1b64a15f296"
+      },
+      "output_ref": "workflows/workflow_read_then_transform/20260322-165525-33a802c3/outputFileNode-transform-001/output.txt"
+    }
+  }
+}

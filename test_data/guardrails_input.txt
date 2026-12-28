@@ -1,0 +1,12 @@
+Customer escalation note:
+
+User: Jane Doe
+SSN: 123-45-6789
+api_key: sk-prod-ABCDEF123456
+
+Issue:
+The billing summary is wrong and duplicated for two invoices.
+Please summarize what happened and recommend next steps.
+
+Extra long filler to trigger truncation behavior only when maxInputBytes is low:
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.

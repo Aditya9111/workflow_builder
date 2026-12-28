@@ -1,0 +1,109 @@
+workflow:
+  workflow_id: workflow_read_then_transform
+  created_at: 2026-03-08T10:00:00.000Z
+  execution_config:
+    input_config:
+      node_id: inputNode-local-001
+      inputs:
+        type: local file
+        local_path: ./test_data/logs.txt
+      customcode_config: {}
+      agent_config:
+        agents:
+          - role: Log Explainer
+            goal: Explain key errors from the log
+            task_description: Summarise the most important error lines and suggest next steps.
+            expected_output: A short explanation of errors and recommended actions.
+      output_config:
+        - {}
+
+  nodes:
+    # 1) Read the file
+    - id: inputNode-local-001
+      type: inputNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: Input (local file)
+        configured: true
+        inputData:
+          format: text        # or csv / excel
+          sourceType: local
+          local_path: ./test_data/logs.txt
+        draggable: true
+
+    # 2) Transform via custom code
+    - id: customCodeNode-transform-001
+      type: customCodeNode
+      position:
+        x: 400
+        y: 100
+      data:
+        label: Custom Transform
+        configured: true
+        customCodeArtifactConfig:
+          # With mode=local, set localPath to a .py file (no S3).
+          localPath: ./test_data/custom_code_transform_example.py
+          artifactId: local-transform-example
+          functionName: main
+          mode: local
+          timeoutSeconds: 30
+          extraArgs: {}
+        draggable: true
+
+    # 3) Agent to explain transformed data
+    - id: agentNode-explain-transform
+      type: agentNode
+      position:
+        x: 700
+        y: 100
+      data:
+        label: Transform Explainer
+        configured: true
+        customAgentConfig:
+          role: "Log Explainer"
+          goal: Explain key errors from the transformed log data
+          taskDescription: |
+            You will receive only the important lines from a log file
+            (filtered by custom code). Explain what errors you see and
+            suggest next steps.
+          expectedOutput: |
+            Section "Errors": bullet list of distinct error types found.
+            Section "Next steps": 2–4 actionable items. Plain text, no JSON.
+          verbose: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    # 4) Persist final explanation
+    - id: outputFileNode-transform-001
+      type: outputFileNode
+      position:
+        x: 1000
+        y: 100
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/transformed_log_summary.txt
+        draggable: true
+
+  edges:
+    - id: edge-input-to-custom
+      source: inputNode-local-001
+      target: customCodeNode-transform-001
+
+    - id: edge-custom-to-agent
+      source: customCodeNode-transform-001
+      target: agentNode-explain-transform
+
+    - id: edge-agent-to-output
+      source: agentNode-explain-transform
+      target: outputFileNode-transform-001

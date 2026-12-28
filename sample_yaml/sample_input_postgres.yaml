@@ -1,0 +1,86 @@
+workflow:
+  workflow_id: workflow_generic_postgres_001
+  created_at: 2026-03-03T10:10:00.000Z
+  execution_config:
+    input_config:
+      node_id: csvInputNode-generic-postgres
+      inputs:
+        type: postgres query
+        query: SELECT id, name, amount FROM orders LIMIT 10;
+      customcode_config: {}
+      agent_config:
+        agents:
+          - role: Data Analyst Agent
+            goal: Analyse recent orders from Postgres
+            task_description: Summarise key insights from the recent orders in 5 lines.
+            expected_output: Summary of the recent orders from Postgres
+      output_config:
+        - {}
+
+  nodes:
+    - id: csvInputNode-generic-postgres
+      type: inputNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: Generic Input (Postgres)
+        configured: true
+        inputData:
+          format: csv
+          sourceType: postgres
+          # Default: SELECT-only validation (pglast). Use "disabled" only with
+          # POSTGRES_INPUT_ENFORCE_SELECT_ONLY=false and POSTGRES_INPUT_ALLOW_UNSAFE_QUERIES=true.
+          postgresQueryPolicy: select_only
+          postgres_query: |
+            SELECT id, name, amount
+            FROM orders
+            ORDER BY created_at DESC
+            LIMIT 10;
+        draggable: true
+
+    - id: agentNode-analyst-generic-postgres
+      type: agentNode
+      position:
+        x: 400
+        y: 100
+      data:
+        label: Data Analyst Agent
+        configured: true
+        customAgentConfig:
+          role: "Data Analyst Agent"
+          goal: Analyse recent orders from Postgres
+          taskDescription: Summarise key insights from the recent orders in 5 lines.
+          expectedOutput: "Summary of the recent orders from Postgres"
+          verbose: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-generic-postgres
+      type: outputFileNode
+      position:
+        x: 700
+        y: 100
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/generic_postgres_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-generic-postgres-input-agent
+      source: csvInputNode-generic-postgres
+      target: agentNode-analyst-generic-postgres
+
+    - id: edge-generic-postgres-agent-output
+      source: agentNode-analyst-generic-postgres
+      target: outputFileNode-generic-postgres
+

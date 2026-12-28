@@ -1,0 +1,79 @@
+Traceback (most recent call last):
+  File "C:\dev\projects\new_worklfow\nodes\custom_code_node.py", line 46, in _run_artifact_locally
+    resp = s3.get_object(Bucket=settings.s3_bucket, Key=key)
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\client.py", line 602, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\client.py", line 1060, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ~~~~~~~~~~~~~~~~~~^
+        operation_model, request_dict, request_context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\client.py", line 1084, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\endpoint.py", line 196, in _send_request
+    request = self.create_request(request_dict, operation_model)
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\endpoint.py", line 132, in create_request
+    self._event_emitter.emit(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        event_name,
+        ^^^^^^^^^^^
+        request=request,
+        ^^^^^^^^^^^^^^^^
+        operation_name=operation_model.name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\hooks.py", line 412, in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\hooks.py", line 256, in emit
+    return self._emit(event_name, kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\hooks.py", line 239, in _emit
+    response = handler(**kwargs)
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\signers.py", line 108, in handler
+    return self.sign(operation_name, request)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\signers.py", line 200, in sign
+    auth.add_auth(request)
+    ~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\venv\Lib\site-packages\botocore\auth.py", line 422, in add_auth
+    raise NoCredentialsError()
+botocore.exceptions.NoCredentialsError: Unable to locate credentials
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\projects\new_worklfow\runner\dag_runner.py", line 367, in _execute_with_retry
+    return await executor.execute(node, upstream_outputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\nodes\custom_code_node.py", line 126, in execute
+    output = await _run_artifact_locally(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\dev\projects\new_worklfow\nodes\custom_code_node.py", line 48, in _run_artifact_locally
+    raise RuntimeError(f"Failed to download artifact code from S3: {exc}") from exc
+RuntimeError: Failed to download artifact code from S3: Unable to locate credentials
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\projects\new_worklfow\runner\dag_runner.py", line 244, in run
+    result = await self._execute_with_retry(node, uo)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\projects\new_worklfow\runner\dag_runner.py", line 383, in _execute_with_retry
+    raise RuntimeError(
+        f"Node {node.id} failed after {self._max_attempts} attempts"
+    ) from last_exc
+RuntimeError: Node customCodeNode-transform-001 failed after 3 attempts

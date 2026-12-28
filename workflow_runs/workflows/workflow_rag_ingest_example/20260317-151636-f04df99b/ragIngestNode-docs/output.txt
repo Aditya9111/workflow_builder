@@ -1,0 +1,1 @@
+ragIngestNode ragIngestNode-docs: ingested 2 chunks into collection 'docs_v2'

@@ -1,0 +1,136 @@
+workflow:
+  workflow_id: workflow_guardrails_full_001
+  created_at: 2026-04-07T12:00:00.000Z
+  guardrailsProfile: "strict-enterprise-v1" # currently reserved; merge is no-op in engine
+  execution_config:
+    input_config:
+      node_id: inputNode-main
+      inputs:
+        type: local text
+        local_path: ./test_data/guardrails_input.txt
+      customcode_config: {}
+      agent_config: {}
+      output_config:
+        - {}
+
+  nodes:
+    - id: inputNode-main
+      type: inputNode
+      position: { x: 100, y: 200 }
+      data:
+        label: Input Text
+        configured: true
+        inputData:
+          format: text
+          sourceType: local
+          local_path: ./test_data/guardrails_input.txt
+        draggable: true
+
+    # Agent A: demonstrate truncate + redact + warn
+    - id: agentNode-redact-warn
+      type: agentNode
+      position: { x: 420, y: 120 }
+      data:
+        label: Agent RedactWarn
+        configured: true
+        customAgentConfig:
+          role: "Data compliance summarizer"
+          goal: "Summarize safely while preserving intent."
+          taskDescription: "Produce concise summary and next steps."
+          expectedOutput: "A safe short summary."
+          verbose: true
+          systemPromptPrefix: "Apply safety policy first."
+          systemPromptSuffix: "Do not include secrets."
+          sectionedSystemPrompt: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        guardrails:
+          input:
+            maxInputBytes: 1200
+            onInputTooLarge: truncate
+            blockPatterns:
+              - "(?i)forbidden_phrase"
+            piiRedactPatterns:
+              - "\\b\\d{3}-\\d{2}-\\d{4}\\b"              # SSN style
+              - "(?i)api[_-]?key\\s*[:=]\\s*\\S+"         # api key assignment
+            patternAction: redact
+          output:
+            maxOutputChars: 350
+            onOutputTooLarge: truncate
+            blockPatterns:
+              - "(?i)password\\s*[:=]\\s*\\S+"
+              - "(?i)secret\\s*[:=]\\s*\\S+"
+            patternAction: warn
+        draggable: true
+
+    # Agent B: demonstrate strict block behavior
+    - id: agentNode-strict-block
+      type: agentNode
+      position: { x: 420, y: 310 }
+      data:
+        label: Agent StrictBlock
+        configured: true
+        customAgentConfig:
+          role: "Security gate"
+          goal: "Reject unsafe inputs/outputs."
+          taskDescription: "Return PASS if content is safe, else explain."
+          expectedOutput: "PASS/FAIL with reason."
+          verbose: true
+          sectionedSystemPrompt: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        guardrails:
+          input:
+            maxInputBytes: 500
+            onInputTooLarge: block
+            blockPatterns:
+              - "(?i)drop\\s+table"
+              - "(?i)delete\\s+from"
+            piiRedactPatterns: []
+            patternAction: block
+          output:
+            maxOutputChars: 180
+            onOutputTooLarge: block
+            blockPatterns:
+              - "(?i)internal_only"
+            patternAction: block
+        draggable: true
+
+    - id: outputFileNode-main
+      type: outputFileNode
+      position: { x: 760, y: 220 }
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/guardrails_full_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-input-agentA
+      source: inputNode-main
+      target: agentNode-redact-warn
+
+    - id: edge-input-agentB
+      source: inputNode-main
+      target: agentNode-strict-block
+
+    - id: edge-agentA-output
+      source: agentNode-redact-warn
+      target: outputFileNode-main
+
+    - id: edge-agentB-output
+      source: agentNode-strict-block
+      target: outputFileNode-main

@@ -1,0 +1,44 @@
+{
+  "workflow_id": "workflow_complex_two_inputs_001",
+  "run_id": "20260308-173344-919ceabe",
+  "status": "completed",
+  "started_at": "2026-03-08T17:33:44.229215+00:00",
+  "nodes": {
+    "csvInputNode-sales": {
+      "status": "completed",
+      "started_at": "2026-03-08T17:33:44.233600+00:00",
+      "completed_at": "2026-03-08T17:33:44.236282+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260308-173344-919ceabe/csvInputNode-sales/output.txt"
+    },
+    "csvInputNode-test": {
+      "status": "completed",
+      "started_at": "2026-03-08T17:33:44.238454+00:00",
+      "completed_at": "2026-03-08T17:33:44.240681+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260308-173344-919ceabe/csvInputNode-test/output.txt"
+    },
+    "agentNode-summarise-sales": {
+      "status": "completed",
+      "started_at": "2026-03-08T17:33:44.244485+00:00",
+      "completed_at": "2026-03-08T17:33:50.789261+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260308-173344-919ceabe/agentNode-summarise-sales/output.txt"
+    },
+    "agentNode-summarise-test": {
+      "status": "completed",
+      "started_at": "2026-03-08T17:33:50.791402+00:00",
+      "completed_at": "2026-03-08T17:33:53.214216+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260308-173344-919ceabe/agentNode-summarise-test/output.txt"
+    },
+    "agentNode-merger": {
+      "status": "completed",
+      "started_at": "2026-03-08T17:33:53.216368+00:00",
+      "completed_at": "2026-03-08T17:33:56.427654+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260308-173344-919ceabe/agentNode-merger/output.txt"
+    },
+    "outputFileNode-001": {
+      "status": "completed",
+      "started_at": "2026-03-08T17:33:56.430276+00:00",
+      "completed_at": "2026-03-08T17:33:56.434240+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260308-173344-919ceabe/outputFileNode-001/output.txt"
+    }
+  }
+}

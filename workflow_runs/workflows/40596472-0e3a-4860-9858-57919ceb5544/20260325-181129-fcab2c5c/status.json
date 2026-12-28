@@ -1,0 +1,64 @@
+{
+  "workflow_id": "40596472-0e3a-4860-9858-57919ceb5544",
+  "run_id": "20260325-181129-fcab2c5c",
+  "owner_id": "2",
+  "status": "completed",
+  "started_at": "2026-03-25T18:11:29.926607+00:00",
+  "llm_usage_totals": {
+    "input_tokens": 111,
+    "output_tokens": 45,
+    "total_tokens": 156,
+    "models_seen": [
+      "openai:gpt-4o"
+    ]
+  },
+  "nodes": {
+    "inputNode-rag-query": {
+      "status": "completed",
+      "node_type": "inputNode",
+      "started_at": "2026-03-25T18:11:29.941160+00:00",
+      "completed_at": "2026-03-25T18:11:29.944267+00:00",
+      "telemetry": {
+        "node_type": "inputNode",
+        "duration_ms": 1.2,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "9b42738918fb4aa1b1f444ceca722b1c"
+      },
+      "output_ref": "workflows/40596472-0e3a-4860-9858-57919ceb5544/20260325-181129-fcab2c5c/inputNode-rag-query/output.txt"
+    },
+    "agentNode-rag-answer": {
+      "status": "completed",
+      "node_type": "agentNode",
+      "started_at": "2026-03-25T18:11:29.947062+00:00",
+      "completed_at": "2026-03-25T18:11:35.847965+00:00",
+      "telemetry": {
+        "node_type": "agentNode",
+        "duration_ms": 5899.14,
+        "llm_usage": {
+          "input_tokens": 111,
+          "output_tokens": 45,
+          "total_tokens": 156,
+          "model": "openai:gpt-4o"
+        },
+        "guardrail_events": [],
+        "trace_id": "9b42738918fb4aa1b1f444ceca722b1c"
+      },
+      "output_ref": "workflows/40596472-0e3a-4860-9858-57919ceb5544/20260325-181129-fcab2c5c/agentNode-rag-answer/output.txt"
+    },
+    "outputFileNode-rag-answer": {
+      "status": "completed",
+      "node_type": "outputFileNode",
+      "started_at": "2026-03-25T18:11:35.851398+00:00",
+      "completed_at": "2026-03-25T18:11:35.855589+00:00",
+      "telemetry": {
+        "node_type": "outputFileNode",
+        "duration_ms": 1.99,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "9b42738918fb4aa1b1f444ceca722b1c"
+      },
+      "output_ref": "workflows/40596472-0e3a-4860-9858-57919ceb5544/20260325-181129-fcab2c5c/outputFileNode-rag-answer/output.txt"
+    }
+  }
+}

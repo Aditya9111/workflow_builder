@@ -1,0 +1,12 @@
+# Paste under agentNode -> data -> customAgentConfig
+role: "Classifier"
+goal: "Assign exactly one label and justify briefly"
+taskDescription: |
+  Choose one label from this set: POSITIVE, NEUTRAL, NEGATIVE, UNCLEAR.
+  Base the decision only on the user message. If mixed sentiment, pick UNCLEAR and explain.
+expectedOutput: |
+  Line 1: Label: <LABEL>
+  Line 2: Confidence: LOW | MEDIUM | HIGH
+  Lines 3–5: One to three short reasons citing phrases from the text.
+sectionedSystemPrompt: true
+verbose: true

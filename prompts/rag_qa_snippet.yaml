@@ -1,0 +1,11 @@
+# Paste under agentNode -> data -> customAgentConfig (pair with agentRagConfig)
+role: "Grounded assistant"
+goal: "Answer using retrieved context when present"
+taskDescription: |
+  The user message may include retrieved snippets (e.g. [RAG DOC n]). Answer the implied question
+  using only those snippets and the question text. If snippets do not contain the answer, say so explicitly.
+expectedOutput: |
+  2–5 sentences. End with one line: Sources used: yes | insufficient.
+sectionedSystemPrompt: true
+systemPromptPrefix: "Do not cite snippet headers as if they were URLs; refer to them as 'the retrieved text'."
+verbose: true

@@ -1,0 +1,150 @@
+workflow:
+  workflow_id: workflow_router_001
+  created_at: 2026-02-23T10:00:00.000Z
+  execution_config:
+    input_config:
+      node_id: csvInputNode-router-001
+      inputs:
+        type: local file
+        local_path: ./test_data/support_test.csv
+      customcode_config: {}
+      agent_config:
+        agents: []
+      output_config:
+        - {}
+
+  nodes:
+    - id: csvInputNode-router-001
+      type: inputNode
+      position:
+        x: 100
+        y: 200
+      data:
+        label: Input
+        configured: true
+        csvInputData:
+          inputType: local
+          local_path: ./test_data/support_test.csv
+        draggable: true
+
+    - id: agentNode-router
+      type: agentNode
+      position:
+        x: 350
+        y: 200
+      data:
+        label: Router Agent
+        configured: true
+        customAgentConfig:
+          role: "Router"
+          goal: Classify the input as sales-related, support-related, or both.
+          taskDescription: Based on the input content, decide which branch(es) should run.
+          expectedOutput: "Choose route keys sales, support, or both (multi-select)."
+          verbose: true
+        agentRouterConfig:
+          enabled: true
+          branches:
+            - sales
+            - support
+          multiSelectToken: both
+          outputMode: structured
+        csvContextConfig:
+          csvFile: null
+          useCSVContext: false
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: agentNode-sales
+      type: agentNode
+      position:
+        x: 600
+        y: 100
+      data:
+        label: Sales Expert
+        configured: true
+        customAgentConfig:
+          role: "Sales Expert"
+          goal: Summarise and respond for sales-related queries.
+          taskDescription: Use the input and router decision. Provide a concise sales-focused summary or response.
+          expectedOutput: "A short sales-oriented summary or response."
+          verbose: true
+        csvContextConfig:
+          csvFile: null
+          useCSVContext: false
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: agentNode-support
+      type: agentNode
+      position:
+        x: 600
+        y: 300
+      data:
+        label: Support Expert
+        configured: true
+        customAgentConfig:
+          role: "Support Expert"
+          goal: Summarise and respond for support-related queries.
+          taskDescription: Use the input and router decision. Provide a concise support-focused summary or response.
+          expectedOutput: "A short support-oriented summary or response."
+          verbose: true
+        csvContextConfig:
+          csvFile: null
+          useCSVContext: false
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-router-001
+      type: outputFileNode
+      position:
+        x: 850
+        y: 200
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/output.txt
+        draggable: true
+
+  edges:
+    - id: edge-input-router
+      source: csvInputNode-router-001
+      target: agentNode-router
+
+    - id: edge-input-sales
+      source: csvInputNode-router-001
+      target: agentNode-sales
+
+    - id: edge-input-support
+      source: csvInputNode-router-001
+      target: agentNode-support
+
+    - id: edge-router-sales
+      source: agentNode-router
+      target: agentNode-sales
+      condition: sales
+
+    - id: edge-router-support
+      source: agentNode-router
+      target: agentNode-support
+      condition: support
+
+    - id: edge-sales-output
+      source: agentNode-sales
+      target: outputFileNode-router-001
+
+    - id: edge-support-output
+      source: agentNode-support
+      target: outputFileNode-router-001

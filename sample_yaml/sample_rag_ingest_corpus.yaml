@@ -1,0 +1,72 @@
+workflow:
+  workflow_id: workflow_rag_ingest_corpus_001
+  created_at: 2026-03-25T12:00:00.000Z
+
+  nodes:
+    - id: ragIngestNode-local-dir
+      type: ragIngestNode
+      position:
+        x: 200
+        y: 140
+      data:
+        label: RAG ingest local folder
+        configured: true
+        ragIngestConfig:
+          collection: rca_code_v1
+          chunkSize: 1200
+          chunkOverlap: 200
+          corpusMode: local_dir
+          corpusPath: ./test_data/repo_snapshot
+          includeExtensions:
+            - .py
+            - .md
+            - .yaml
+            - .yml
+            - .json
+            - .txt
+          excludeGlobs:
+            - "**/.git/**"
+            - "**/node_modules/**"
+            - "**/venv/**"
+            - "**/__pycache__/**"
+          maxFileBytes: 2097152
+          maxTotalBytes: 134217728
+          maxFiles: 5000
+          textEncoding: utf-8
+          stripBom: true
+          metadata:
+            corpus: service_a
+            purpose: rca
+        draggable: true
+
+    - id: ragIngestNode-local-zip
+      type: ragIngestNode
+      position:
+        x: 200
+        y: 340
+      data:
+        label: RAG ingest local zip
+        configured: true
+        ragIngestConfig:
+          collection: rca_code_zip_v1
+          chunkSize: 1200
+          chunkOverlap: 200
+          corpusMode: local_zip
+          corpusPath: ./test_data/repo_snapshot.zip
+          includeExtensions:
+            - .py
+            - .md
+            - .yaml
+            - .yml
+            - .json
+            - .txt
+          maxFileBytes: 2097152
+          maxTotalBytes: 134217728
+          maxFiles: 5000
+          textEncoding: utf-8
+          stripBom: true
+          metadata:
+            corpus: service_a_zip
+            purpose: rca
+        draggable: true
+

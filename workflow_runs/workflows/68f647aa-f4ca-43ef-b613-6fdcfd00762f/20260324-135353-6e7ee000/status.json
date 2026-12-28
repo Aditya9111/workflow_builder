@@ -1,0 +1,42 @@
+{
+  "workflow_id": "68f647aa-f4ca-43ef-b613-6fdcfd00762f",
+  "run_id": "20260324-135353-6e7ee000",
+  "owner_id": "1",
+  "status": "completed",
+  "started_at": "2026-03-24T13:53:53.575668+00:00",
+  "llm_usage_totals": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "nodes": {
+    "inputNode-rag-docs": {
+      "status": "completed",
+      "node_type": "inputNode",
+      "started_at": "2026-03-24T13:53:53.579442+00:00",
+      "completed_at": "2026-03-24T13:53:53.584018+00:00",
+      "telemetry": {
+        "node_type": "inputNode",
+        "duration_ms": 1.84,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "35999c3be447494baa7d5dbe3f671250"
+      },
+      "output_ref": "workflows/68f647aa-f4ca-43ef-b613-6fdcfd00762f/20260324-135353-6e7ee000/inputNode-rag-docs/output.txt"
+    },
+    "ragIngestNode-docs": {
+      "status": "completed",
+      "node_type": "ragIngestNode",
+      "started_at": "2026-03-24T13:53:53.589463+00:00",
+      "completed_at": "2026-03-24T13:54:00.537422+00:00",
+      "telemetry": {
+        "node_type": "ragIngestNode",
+        "duration_ms": 6945.67,
+        "llm_usage": null,
+        "guardrail_events": [],
+        "trace_id": "35999c3be447494baa7d5dbe3f671250"
+      },
+      "output_ref": "workflows/68f647aa-f4ca-43ef-b613-6fdcfd00762f/20260324-135353-6e7ee000/ragIngestNode-docs/output.txt"
+    }
+  }
+}

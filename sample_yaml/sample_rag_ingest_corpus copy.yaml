@@ -1,0 +1,78 @@
+workflow:
+  workflow_id: workflow_rag_ingest_corpus_s3_001
+  created_at: 2026-03-25T12:30:00.000Z
+
+  nodes:
+    - id: ragIngestNode-s3-zip
+      type: ragIngestNode
+      position:
+        x: 200
+        y: 140
+      data:
+        label: RAG ingest S3 zip
+        configured: true
+        ragIngestConfig:
+          collection: rca_code_s3_zip_v1
+          chunkSize: 1200
+          chunkOverlap: 200
+          corpusMode: s3_zip
+          # Either "s3://bucket/key.zip" or key-only (bucket from S3_BUCKET env)
+          corpusS3Path: s3://my-bucket/code-snapshots/service_a.zip
+          includeExtensions:
+            - .py
+            - .md
+            - .yaml
+            - .yml
+            - .json
+            - .txt
+          excludeGlobs:
+            - "**/.git/**"
+            - "**/node_modules/**"
+            - "**/venv/**"
+            - "**/__pycache__/**"
+          maxFileBytes: 2097152
+          maxTotalBytes: 134217728
+          maxFiles: 5000
+          textEncoding: utf-8
+          stripBom: true
+          metadata:
+            corpus: service_a_s3_zip
+            purpose: rca
+        draggable: true
+
+    - id: ragIngestNode-s3-prefix
+      type: ragIngestNode
+      position:
+        x: 200
+        y: 360
+      data:
+        label: RAG ingest S3 prefix
+        configured: true
+        ragIngestConfig:
+          collection: rca_code_s3_prefix_v1
+          chunkSize: 1200
+          chunkOverlap: 200
+          corpusMode: s3_prefix
+          # Prefix/folder in S3 (same URI options as above)
+          corpusS3Path: s3://my-bucket/repos/service_a/
+          includeExtensions:
+            - .py
+            - .md
+            - .yaml
+            - .yml
+            - .json
+            - .txt
+          excludeGlobs:
+            - "**/.git/**"
+            - "**/node_modules/**"
+            - "**/venv/**"
+            - "**/__pycache__/**"
+          maxFileBytes: 2097152
+          maxTotalBytes: 134217728
+          maxFiles: 5000
+          textEncoding: utf-8
+          stripBom: true
+          metadata:
+            corpus: service_a_s3_prefix
+            purpose: rca
+        draggable: true

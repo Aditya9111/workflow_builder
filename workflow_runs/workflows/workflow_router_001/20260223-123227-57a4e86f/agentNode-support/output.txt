@@ -1,0 +1,25 @@
+Here is a summary of the current open and pending support tickets:
+
+1. **Login Issues:**
+   - T001: Customer C101 is experiencing login issues due to invalid credentials. Status: Open, Priority: High.
+   - T007: Customer C107 has not received a two-factor authentication code. Status: Open, Priority: Medium.
+
+2. **Refund Requests:**
+   - T002: Customer C102 has requested a refund for a duplicate charge. Status: Pending, Priority: Medium.
+   - T009: Customer C109 wants to cancel their subscription and receive a refund for the unused period. Status: Open, Priority: Medium.
+
+3. **Bugs:**
+   - T003: Customer C103 reports that the app crashes on the checkout screen. Status: Open, Priority: High.
+   - T008: Customer C108 encounters an error message when uploading a file. Status: Pending, Priority: High.
+
+4. **Account Issues:**
+   - T004: Customer C104's account is locked after failed login attempts. Status: Open, Priority: High.
+   - T005: Customer C105 needs a password reset link. Status: Pending, Priority: Medium.
+
+5. **Billing Dispute:**
+   - T006: Customer C106 is disputing a charge from last month. Status: Open, Priority: High.
+
+6. **General Support:**
+   - T010: Customer C110 requires general help with account settings. Status: Pending, Priority: Low.
+
+Please prioritize high-priority tickets and address open issues promptly to ensure customer satisfaction.

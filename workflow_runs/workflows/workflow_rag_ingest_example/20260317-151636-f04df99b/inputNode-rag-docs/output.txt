@@ -1,0 +1,16 @@
+Our product, Acme Analytics, is a cloud-based analytics platform used by small and medium businesses.
+It provides interactive dashboards, scheduled reports, and real-time alerts.
+
+Acme Analytics integrates with popular data sources such as PostgreSQL, MySQL, BigQuery, and CSV files in S3.
+Users can define custom metrics, build charts, and share dashboards with their teams.
+
+The pricing model is subscription-based with three tiers:
+- Starter: up to 5 users and basic dashboards.
+- Growth: up to 25 users, scheduled reports, and API access.
+- Enterprise: unlimited users, SSO/SAML, dedicated support, and custom SLAs.
+
+To investigate performance issues, Acme Analytics provides a query profiler and slow-query logs.
+Admins can view which dashboards are consuming the most resources and optimize them accordingly.
+
+Security features include role-based access control, audit logs, and optional IP allowlisting.
+Customer data is encrypted at rest and in transit, and the service is regularly penetration-tested.

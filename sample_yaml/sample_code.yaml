@@ -1,0 +1,81 @@
+workflow:
+  workflow_id: workflow_custom_api_demo
+  created_at: 2026-03-03T12:00:00.000Z
+  execution_config:
+    input_config:
+      node_id: customCodeNode-api
+      inputs:
+        type: custom code artifact
+        artifact_id: 123e4567-e89b-12d3-a456-426614174000
+      customcode_config: {}
+      agent_config:
+        agents:
+          - role: API Data Explainer
+            goal: Explain the data fetched from the public API
+            task_description: |
+              You are given a summary of posts fetched from a public JSON API.
+              Explain what this data represents and highlight key patterns.
+            expected_output: A short, clear explanation of the fetched data.
+      output_config:
+        - {}
+
+  nodes:
+    - id: customCodeNode-api
+      type: customCodeNode
+      position: { x: 100, y: 100 }
+      data:
+        label: Custom Python (public API)
+        configured: true
+        customCodeArtifactConfig:
+          localPath: ./test_data/custom_code_api_example.py
+          artifactId: local-api-demo
+          functionName: main
+          mode: local
+          timeoutSeconds: 30
+          extraArgs:
+            limit: 5
+        draggable: true
+
+    - id: agentNode-explain-api
+      type: agentNode
+      position: { x: 400, y: 100 }
+      data:
+        label: API Data Explainer
+        configured: true
+        customAgentConfig:
+          role: "API Data Explainer"
+          goal: Explain the data fetched from the public API
+          taskDescription: |
+            You receive text that summarises several posts from a public JSON API.
+            Describe what kind of data this is, and point out any interesting patterns
+            you observe in the titles.
+          expectedOutput: "A short explanation (3–6 sentences) of the data and patterns."
+          verbose: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-api
+      type: outputFileNode
+      position: { x: 700, y: 100 }
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/custom_api_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-custom-api-to-agent
+      source: customCodeNode-api
+      target: agentNode-explain-api
+
+    - id: edge-agent-api-to-output
+      source: agentNode-explain-api
+      target: outputFileNode-api

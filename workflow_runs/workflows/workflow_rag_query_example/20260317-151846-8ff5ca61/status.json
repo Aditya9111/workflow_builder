@@ -1,0 +1,27 @@
+{
+  "workflow_id": "workflow_rag_query_example",
+  "run_id": "20260317-151846-8ff5ca61",
+  "owner_id": "1",
+  "status": "completed",
+  "started_at": "2026-03-17T15:18:46.548942+00:00",
+  "nodes": {
+    "inputNode-rag-query": {
+      "status": "completed",
+      "started_at": "2026-03-17T15:18:46.551484+00:00",
+      "completed_at": "2026-03-17T15:18:46.554266+00:00",
+      "output_ref": "workflows/workflow_rag_query_example/20260317-151846-8ff5ca61/inputNode-rag-query/output.txt"
+    },
+    "agentNode-rag-answer": {
+      "status": "completed",
+      "started_at": "2026-03-17T15:18:46.557673+00:00",
+      "completed_at": "2026-03-17T15:18:51.409960+00:00",
+      "output_ref": "workflows/workflow_rag_query_example/20260317-151846-8ff5ca61/agentNode-rag-answer/output.txt"
+    },
+    "outputFileNode-rag-answer": {
+      "status": "completed",
+      "started_at": "2026-03-17T15:18:51.412636+00:00",
+      "completed_at": "2026-03-17T15:18:51.416192+00:00",
+      "output_ref": "workflows/workflow_rag_query_example/20260317-151846-8ff5ca61/outputFileNode-rag-answer/output.txt"
+    }
+  }
+}

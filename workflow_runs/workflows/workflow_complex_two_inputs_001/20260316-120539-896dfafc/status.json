@@ -1,0 +1,45 @@
+{
+  "workflow_id": "workflow_complex_two_inputs_001",
+  "run_id": "20260316-120539-896dfafc",
+  "owner_id": "1",
+  "status": "completed",
+  "started_at": "2026-03-16T12:05:39.319443+00:00",
+  "nodes": {
+    "csvInputNode-sales": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:39.321857+00:00",
+      "completed_at": "2026-03-16T12:05:39.324382+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120539-896dfafc/csvInputNode-sales/output.txt"
+    },
+    "csvInputNode-test": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:39.326773+00:00",
+      "completed_at": "2026-03-16T12:05:39.328563+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120539-896dfafc/csvInputNode-test/output.txt"
+    },
+    "agentNode-summarise-sales": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:39.332089+00:00",
+      "completed_at": "2026-03-16T12:05:42.384308+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120539-896dfafc/agentNode-summarise-sales/output.txt"
+    },
+    "agentNode-summarise-test": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:42.386509+00:00",
+      "completed_at": "2026-03-16T12:05:45.060464+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120539-896dfafc/agentNode-summarise-test/output.txt"
+    },
+    "agentNode-merger": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:45.062792+00:00",
+      "completed_at": "2026-03-16T12:05:48.365405+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120539-896dfafc/agentNode-merger/output.txt"
+    },
+    "outputFileNode-001": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:48.369099+00:00",
+      "completed_at": "2026-03-16T12:05:48.374265+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120539-896dfafc/outputFileNode-001/output.txt"
+    }
+  }
+}

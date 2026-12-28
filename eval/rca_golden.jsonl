@@ -1,0 +1,3 @@
+{"id":"case_db_timeout","query":"psycopg2 OperationalError connection timeout to postgres","expected_category":"database_error","gold_terms":["postgres","timeout","connection"],"expected_sources":["db.py","settings.py"]}
+{"id":"case_bad_env","query":"service failed boot due to missing DATABASE_URL env var","expected_category":"configuration_error","gold_terms":["DATABASE_URL","env","config"],"expected_sources":["config.py",".env"]}
+{"id":"case_infra_dns","query":"upstream api host not found DNS lookup failure","expected_category":"infrastructure_error","gold_terms":["dns","host","network"],"expected_sources":["network.py","k8s.yaml"]}

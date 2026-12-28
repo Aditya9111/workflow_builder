@@ -1,0 +1,75 @@
+workflow:
+  workflow_id: workflow_rag_query_example
+  created_at: 2026-03-08T12:05:00.000Z
+
+  nodes:
+    # 1) Read the user's query
+    - id: inputNode-rag-query
+      type: inputNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: RAG Query Input
+        configured: true
+        inputData:
+          format: text
+          sourceType: local
+          local_path: ./test_data/query.txt
+        draggable: true
+
+    # 2) Agent directly retrieves RAG context and answers
+    - id: agentNode-rag-answer
+      type: agentNode
+      position:
+        x: 400
+        y: 100
+      data:
+        label: RAG QA Agent
+        configured: true
+        customAgentConfig:
+          role: "RAG Question Answerer"
+          goal: Answer questions based on the ingested docs
+          taskDescription: |
+            You receive:
+              - The user's question (from the query input node),
+              - Relevant snippets retrieved from the vector store.
+            Use only this information to produce a short, precise answer.
+          expectedOutput: "A short answer (2–4 sentences) grounded in the retrieved snippets."
+          verbose: true
+        agentRagConfig:
+          enabled: true
+          collection: docs_v2
+          topK: 5
+          querySource: upstream
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    # 3) Persist the final answer
+    - id: outputFileNode-rag-answer
+      type: outputFileNode
+      position:
+        x: 700
+        y: 100
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/rag_answer_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-query-to-agent
+      source: inputNode-rag-query
+      target: agentNode-rag-answer
+
+    - id: edge-agent-to-output
+      source: agentNode-rag-answer
+      target: outputFileNode-rag-answer

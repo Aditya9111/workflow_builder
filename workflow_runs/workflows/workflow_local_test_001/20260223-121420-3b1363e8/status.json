@@ -1,0 +1,32 @@
+{
+  "workflow_id": "workflow_local_test_001",
+  "run_id": "20260223-121420-3b1363e8",
+  "status": "completed",
+  "started_at": "2026-02-23T12:14:20.122397+00:00",
+  "nodes": {
+    "csvInputNode-local-001": {
+      "status": "completed",
+      "started_at": "2026-02-23T12:14:20.132713+00:00",
+      "completed_at": "2026-02-23T12:14:20.135435+00:00",
+      "output_ref": "workflows/workflow_local_test_001/20260223-121420-3b1363e8/csvInputNode-local-001/output.txt"
+    },
+    "agentNode-summariser-001": {
+      "status": "completed",
+      "started_at": "2026-02-23T12:14:20.138832+00:00",
+      "completed_at": "2026-02-23T12:14:24.454899+00:00",
+      "output_ref": "workflows/workflow_local_test_001/20260223-121420-3b1363e8/agentNode-summariser-001/output.txt"
+    },
+    "agentNode-validator-001": {
+      "status": "completed",
+      "started_at": "2026-02-23T12:14:24.475286+00:00",
+      "completed_at": "2026-02-23T12:14:25.762284+00:00",
+      "output_ref": "workflows/workflow_local_test_001/20260223-121420-3b1363e8/agentNode-validator-001/output.txt"
+    },
+    "outputFileNode-local-001": {
+      "status": "completed",
+      "started_at": "2026-02-23T12:14:25.764746+00:00",
+      "completed_at": "2026-02-23T12:14:25.767642+00:00",
+      "output_ref": "workflows/workflow_local_test_001/20260223-121420-3b1363e8/outputFileNode-local-001/output.txt"
+    }
+  }
+}

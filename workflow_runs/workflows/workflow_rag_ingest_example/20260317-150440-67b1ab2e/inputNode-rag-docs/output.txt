@@ -1,0 +1,12 @@
+RAG systems combine retrieval with generation to improve answer quality.
+They pull relevant documents from a knowledge base and pass them to a language model.
+
+FAISS is a popular open-source library for efficient vector similarity search.
+It supports indexing high-dimensional vectors and performing approximate nearest neighbor search.
+
+MongoDB Atlas Search can also be used as a vector store backend.
+It integrates full-text and vector search into a managed database service.
+
+In this project, we use an inputNode to read raw documents,
+ragIngestNode to store vector embeddings in a collection,
+and ragRetrieveNode to fetch the most relevant chunks for a user's query.

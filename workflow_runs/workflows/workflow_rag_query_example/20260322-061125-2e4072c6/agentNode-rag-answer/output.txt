@@ -1,0 +1,1 @@
+The Enterprise tier of Acme Analytics includes advanced features such as custom integrations, dedicated support, and enhanced security options. It is best suited for large organizations that require tailored solutions and robust support to meet their complex data analytics needs.

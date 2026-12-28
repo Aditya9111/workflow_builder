@@ -1,0 +1,263 @@
+workflow:
+  workflow_id: workflow_autogen_ingestion_configs_001
+  created_at: 2026-05-07T18:00:00.000Z
+
+  nodes:
+    - id: inputNode-source-data
+      type: inputNode
+      position: { x: 100, y: 100 }
+      data:
+        label: Input Source Data
+        configured: true
+        inputData:
+          format: csv
+          sourceType: local
+          local_path: ./test_data/test.csv
+
+    - id: customCodeNode-profile-builder
+      type: customCodeNode
+      position: { x: 260, y: 100 }
+      data:
+        label: Build Input Profile Envelope
+        configured: true
+        customCodeArtifactConfig:
+          localPath: ./test_data/custom_code_profile_builder.py
+          artifactId: local-profile-builder
+          functionName: main
+          mode: local
+          timeoutSeconds: 30
+          extraArgs:
+            sample_rows: 25
+
+    - id: agentNode-schema-generator
+      type: agentNode
+      position: { x: 420, y: 20 }
+      data:
+        label: Schema Generator
+        configured: true
+        customAgentConfig:
+          role: Config generation specialist
+          goal: Generate schema info config for ingestion.
+          taskDescription: |
+            You receive source data plus [INPUT_PROFILE_JSON] metadata.
+            Generate ONLY a strict JSON object for schema info.
+            Preserve column naming/casing/order from the profile headers.
+          expectedOutput: |
+            Return strict JSON with this exact shape:
+            {
+              "version": "1.0",
+              "config_type": "schema_info",
+              "columns": [{"name":"", "type":"string|int|float|bool|date_like|empty", "nullable": true}],
+              "notes": ""
+            }
+          verbose: false
+        agentRagConfig:
+          enabled: true
+          collection: cfg_schema
+          topK: 4
+          querySource: upstream
+
+    - id: agentNode-expected-fields-generator
+      type: agentNode
+      position: { x: 420, y: 140 }
+      data:
+        label: Expected Fields Generator
+        configured: true
+        customAgentConfig:
+          role: Config generation specialist
+          goal: Generate expected fields config for ingestion.
+          taskDescription: |
+            Use the input profile and produce expected fields with required flags.
+            Output must be deterministic JSON only.
+          expectedOutput: |
+            Return strict JSON with this exact shape:
+            {
+              "version": "1.0",
+              "config_type": "expected_fields",
+              "fields": [{"name":"", "required": true, "allowed_null": false, "description": ""}],
+              "notes": ""
+            }
+          verbose: false
+        agentRagConfig:
+          enabled: true
+          collection: cfg_expected
+          topK: 4
+          querySource: upstream
+
+    - id: agentNode-dq-checks-generator
+      type: agentNode
+      position: { x: 420, y: 260 }
+      data:
+        label: DQ Checks Generator
+        configured: true
+        customAgentConfig:
+          role: Data quality checks specialist
+          goal: Generate DQ checks config from source profile.
+          taskDescription: |
+            Create row/column-level checks using profile headers and inferred types.
+            Output JSON only and preserve historical naming style where possible.
+          expectedOutput: |
+            Return strict JSON with this exact shape:
+            {
+              "version": "1.0",
+              "config_type": "dq_checks",
+              "checks": [{"check_id":"", "column":"", "check_type":"not_null|type|range|regex|uniqueness", "params": {}}],
+              "notes": ""
+            }
+          verbose: false
+        agentRagConfig:
+          enabled: true
+          collection: cfg_dq_checks
+          topK: 4
+          querySource: upstream
+
+    - id: agentNode-dq-rules-generator
+      type: agentNode
+      position: { x: 420, y: 380 }
+      data:
+        label: DQ Rules Generator
+        configured: true
+        customAgentConfig:
+          role: Data quality rules specialist
+          goal: Generate DQ rules config from source profile.
+          taskDescription: |
+            Create business and validation rules that map to checks and columns.
+            Output JSON only.
+          expectedOutput: |
+            Return strict JSON with this exact shape:
+            {
+              "version": "1.0",
+              "config_type": "dq_rules",
+              "rules": [{"rule_id":"", "column":"", "expression":"", "severity":"low|medium|high", "on_fail":"warn|block"}],
+              "notes": ""
+            }
+          verbose: false
+        agentRagConfig:
+          enabled: true
+          collection: cfg_dq_rules
+          topK: 4
+          querySource: upstream
+
+    - id: agentNode-config-validator
+      type: agentNode
+      position: { x: 780, y: 210 }
+      data:
+        label: Config Validator
+        configured: true
+        customAgentConfig:
+          role: Config validation specialist
+          goal: Validate cross-artifact consistency and produce manifest.
+          taskDescription: |
+            You will receive outputs from schema/expected/dq_checks/dq_rules generators.
+            Validate consistency across artifacts:
+            - columns in checks/rules exist in schema
+            - expected fields exist in schema
+            - report hard failures and warnings
+            Return manifest JSON only.
+          expectedOutput: |
+            Return strict JSON with this exact shape:
+            {
+              "version": "1.0",
+              "config_type": "manifest",
+              "hard_failures": [],
+              "warnings": [],
+              "conformity_score": 0.0,
+              "artifact_refs": {
+                "schema_info": "schema_info.json",
+                "expected_fields": "expected_fields.json",
+                "dq_checks": "dq_checks.json",
+                "dq_rules": "dq_rules.json"
+              }
+            }
+          verbose: false
+
+    - id: outputFileNode-schema
+      type: outputFileNode
+      position: { x: 1120, y: 20 }
+      data:
+        label: Write Schema Config
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/autogen_configs/schema_info.json
+
+    - id: outputFileNode-expected
+      type: outputFileNode
+      position: { x: 1120, y: 140 }
+      data:
+        label: Write Expected Fields Config
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/autogen_configs/expected_fields.json
+
+    - id: outputFileNode-dq-checks
+      type: outputFileNode
+      position: { x: 1120, y: 260 }
+      data:
+        label: Write DQ Checks Config
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/autogen_configs/dq_checks.json
+
+    - id: outputFileNode-dq-rules
+      type: outputFileNode
+      position: { x: 1120, y: 380 }
+      data:
+        label: Write DQ Rules Config
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/autogen_configs/dq_rules.json
+
+    - id: outputFileNode-manifest
+      type: outputFileNode
+      position: { x: 1120, y: 500 }
+      data:
+        label: Write Manifest
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/autogen_configs/manifest.json
+
+  edges:
+    - id: e-input-profile-builder
+      source: inputNode-source-data
+      target: customCodeNode-profile-builder
+    - id: e-profile-schema
+      source: customCodeNode-profile-builder
+      target: agentNode-schema-generator
+    - id: e-profile-expected
+      source: customCodeNode-profile-builder
+      target: agentNode-expected-fields-generator
+    - id: e-profile-dqchecks
+      source: customCodeNode-profile-builder
+      target: agentNode-dq-checks-generator
+    - id: e-profile-dqrules
+      source: customCodeNode-profile-builder
+      target: agentNode-dq-rules-generator
+
+    - id: e-schema-validator
+      source: agentNode-schema-generator
+      target: agentNode-config-validator
+    - id: e-expected-validator
+      source: agentNode-expected-fields-generator
+      target: agentNode-config-validator
+    - id: e-dqchecks-validator
+      source: agentNode-dq-checks-generator
+      target: agentNode-config-validator
+    - id: e-dqrules-validator
+      source: agentNode-dq-rules-generator
+      target: agentNode-config-validator
+
+    - id: e-schema-out
+      source: agentNode-schema-generator
+      target: outputFileNode-schema
+    - id: e-expected-out
+      source: agentNode-expected-fields-generator
+      target: outputFileNode-expected
+    - id: e-dqchecks-out
+      source: agentNode-dq-checks-generator
+      target: outputFileNode-dq-checks
+    - id: e-dqrules-out
+      source: agentNode-dq-rules-generator
+      target: outputFileNode-dq-rules
+    - id: e-validator-manifest-out
+      source: agentNode-config-validator
+      target: outputFileNode-manifest

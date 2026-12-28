@@ -1,0 +1,79 @@
+workflow:
+  workflow_id: workflow_generic_s3_001
+  created_at: 2026-03-03T10:05:00.000Z
+  execution_config:
+    input_config:
+      node_id: csvInputNode-generic-s3
+      inputs:
+        type: s3 text file
+        s3_path: s3://my-workflow-bucket/test/input.txt
+      customcode_config: {}
+      agent_config:
+        agents:
+          - role: Summariser Agent
+            goal: Summarise the data from the text file
+            task_description: Provide a crisp summary of the text data in 5 lines.
+            expected_output: Summary of the data in the text file
+      output_config:
+        - {}
+
+  nodes:
+    - id: csvInputNode-generic-s3
+      type: inputNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: Generic Input (S3 text)
+        configured: true
+        inputData:
+          format: text
+          sourceType: s3
+          s3_path: s3://my-workflow-bucket/test/input.txt
+        draggable: true
+
+    - id: agentNode-summariser-generic-s3
+      type: agentNode
+      position:
+        x: 400
+        y: 100
+      data:
+        label: Summariser Agent
+        configured: true
+        customAgentConfig:
+          role: "Summariser Agent"
+          goal: Summarise the data from the text file
+          taskDescription: Provide a crisp summary of the text data in 5 lines.
+          expectedOutput: "Summary of the data in the text file"
+          verbose: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-generic-s3
+      type: outputFileNode
+      position:
+        x: 700
+        y: 100
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/generic_s3_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-generic-s3-input-agent
+      source: csvInputNode-generic-s3
+      target: agentNode-summariser-generic-s3
+
+    - id: edge-generic-s3-agent-output
+      source: agentNode-summariser-generic-s3
+      target: outputFileNode-generic-s3
+

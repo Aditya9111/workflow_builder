@@ -1,0 +1,11 @@
+[
+  {
+    "text": "RAG systems combine retrieval with generation to improve answer quality.\nThey pull relevant documents from a knowledge base and pass them to a language model.\n\nFAISS is a popular open-source library for efficient vector similarity search.\nIt supports indexing high-dimensional vectors and performing approximate nearest neighbor search.\n\nMongoDB Atlas Search can also be used as a vector store backend.\nIt integrates full-text and vector search into a managed database service.\n\nIn this project, we use an inputNode to read raw documents,\nragIngestNode to store vector embeddings in a collection,\nand ragRetrieveNode to fetch the most relevant chunks for a user's query.",
+    "metadata": {
+      "workflow_node_id": "ragIngestNode-docs",
+      "source_node_id": "inputNode-rag-docs",
+      "collection": "docs_v1",
+      "source": "local_docs"
+    }
+  }
+]

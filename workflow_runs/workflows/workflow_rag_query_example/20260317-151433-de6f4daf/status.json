@@ -1,0 +1,21 @@
+{
+  "workflow_id": "workflow_rag_query_example",
+  "run_id": "20260317-151433-de6f4daf",
+  "owner_id": "1",
+  "status": "running",
+  "started_at": "2026-03-17T15:14:33.731511+00:00",
+  "nodes": {
+    "inputNode-rag-query": {
+      "status": "failed",
+      "started_at": "2026-03-17T15:14:33.743175+00:00",
+      "completed_at": "2026-03-17T15:14:48.760281+00:00",
+      "output_ref": "workflows/workflow_rag_query_example/20260317-151433-de6f4daf/inputNode-rag-query/output.txt"
+    },
+    "agentNode-rag-answer": {
+      "status": "pending"
+    },
+    "outputFileNode-rag-answer": {
+      "status": "pending"
+    }
+  }
+}

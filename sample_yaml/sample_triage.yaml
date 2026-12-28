@@ -1,0 +1,205 @@
+workflow:
+  workflow_id: workflow_ticket_triage_001
+  created_at: 2026-03-16T13:00:00.000Z
+  execution_config:
+    input_config:
+      node_id: csvInputNode-ticket-001
+      inputs:
+        type: local file
+        local_path: ./test_data/support_test.csv
+      customcode_config: {}
+      agent_config:
+        agents: []
+      output_config:
+        - {}
+
+  nodes:
+    - id: csvInputNode-ticket-001
+      type: inputNode
+      position:
+        x: 100
+        y: 200
+      data:
+        label: Ticket Input
+        configured: true
+        csvInputData:
+          inputType: local
+          local_path: ./test_data/support_test.csv
+        draggable: true
+
+    - id: agentNode-triage-router
+      type: agentNode
+      position:
+        x: 350
+        y: 200
+      data:
+        label: Triage Router
+        configured: true
+        customAgentConfig:
+          role: "Ticket Triage Router"
+          goal: Classify each ticket as BILLING, TECHNICAL, or GENERAL.
+          taskDescription: |
+            You receive one or more customer tickets (subject + body + metadata).
+            For the overall batch, decide which type of expertise is primarily needed:
+              - BILLING: invoices, refunds, payments, subscriptions.
+              - TECHNICAL: errors, bugs, login issues, performance, integrations.
+              - GENERAL: anything else (questions, feedback, etc.).
+
+            Output exactly one word (in uppercase): BILLING or TECHNICAL or GENERAL.
+            No extra words, no explanation.
+          expectedOutput: "Exactly one word: BILLING or TECHNICAL or GENERAL."
+          verbose: true
+        csvContextConfig:
+          csvFile: null
+          useCSVContext: false
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: agentNode-billing
+      type: agentNode
+      position:
+        x: 600
+        y: 80
+      data:
+        label: Billing Specialist
+        configured: true
+        customAgentConfig:
+          role: "Billing Specialist"
+          goal: Summarize and answer tickets focused on billing topics.
+          taskDescription: |
+            Use:
+              - The raw ticket content (from the input node).
+              - The router decision (BILLING/TECHNICAL/GENERAL).
+            If the router decision is BILLING, provide a concise billing-focused response:
+              - What is the billing issue?
+              - What action should support take?
+
+            If the router decision is not BILLING, just answer: "SKIP".
+          expectedOutput: "A short billing-focused response or SKIP."
+          verbose: true
+        csvContextConfig:
+          csvFile: null
+          useCSVContext: false
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: agentNode-technical
+      type: agentNode
+      position:
+        x: 600
+        y: 200
+      data:
+        label: Technical Specialist
+        configured: true
+        customAgentConfig:
+          role: "Technical Specialist"
+          goal: Summarize and answer tickets focused on technical issues.
+          taskDescription: |
+            Use the input tickets and the router decision.
+            If router decision is TECHNICAL, produce:
+              - Likely technical cause.
+              - Suggested troubleshooting steps or fix.
+
+            Otherwise, answer with "SKIP".
+          expectedOutput: "A short technical RCA/response or SKIP."
+          verbose: true
+        csvContextConfig:
+          csvFile: null
+          useCSVContext: false
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: agentNode-general
+      type: agentNode
+      position:
+        x: 600
+        y: 320
+      data:
+        label: General Specialist
+        configured: true
+        customAgentConfig:
+          role: "General Inquiry Specialist"
+          goal: Summarize and answer general, non-billing, non-technical questions.
+          taskDescription: |
+            Use the input tickets and router decision.
+            If router decision is GENERAL, provide:
+              - A concise answer.
+              - Any follow-up questions to clarify.
+
+            Otherwise, return "SKIP".
+          expectedOutput: "A concise general response or SKIP."
+          verbose: true
+        csvContextConfig:
+          csvFile: null
+          useCSVContext: false
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-ticket-triage
+      type: outputFileNode
+      position:
+        x: 900
+        y: 200
+      data:
+        label: Triage Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/ticket_triage_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-input-to-router
+      source: csvInputNode-ticket-001
+      target: agentNode-triage-router
+
+    - id: edge-input-to-billing
+      source: csvInputNode-ticket-001
+      target: agentNode-billing
+
+    - id: edge-input-to-technical
+      source: csvInputNode-ticket-001
+      target: agentNode-technical
+
+    - id: edge-input-to-general
+      source: csvInputNode-ticket-001
+      target: agentNode-general
+
+    - id: edge-router-to-billing
+      source: agentNode-triage-router
+      target: agentNode-billing
+
+    - id: edge-router-to-technical
+      source: agentNode-triage-router
+      target: agentNode-technical
+
+    - id: edge-router-to-general
+      source: agentNode-triage-router
+      target: agentNode-general
+
+    - id: edge-billing-to-output
+      source: agentNode-billing
+      target: outputFileNode-ticket-triage
+
+    - id: edge-technical-to-output
+      source: agentNode-technical
+      target: outputFileNode-ticket-triage
+
+    - id: edge-general-to-output
+      source: agentNode-general
+      target: outputFileNode-ticket-triage

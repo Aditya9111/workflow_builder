@@ -1,0 +1,70 @@
+workflow:
+  workflow_id: workflow_rag_query_001
+  created_at: 2026-03-08T12:05:00.000Z
+
+  nodes:
+    - id: inputNode-rag-query
+      type: inputNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: Input (RAG query)
+        configured: true
+        inputData:
+          format: text
+          sourceType: local
+          local_path: ./test_data/query.txt
+        draggable: true
+
+    - id: agentNode-rag-explain
+      type: agentNode
+      position:
+        x: 700
+        y: 100
+      data:
+        label: RAG Explainer
+        configured: true
+        customAgentConfig:
+          role: "RAG Explainer"
+          goal: Answer questions about the ingested logs
+          taskDescription: |
+            You receive log snippets retrieved from a vector store,
+            plus the original question text. Provide a short, precise
+            answer grounded in the snippets, and say if the answer
+            is not clearly supported.
+          expectedOutput: "A short answer (2–4 sentences) grounded in the retrieved logs."
+          verbose: true
+        agentRagConfig:
+          enabled: true
+          collection: logs_v1
+          topK: 5
+          querySource: upstream
+          staticQuery: ""
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-rag-query
+      type: outputFileNode
+      position:
+        x: 1000
+        y: 100
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/rag_query_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-agent-to-output
+      source: agentNode-rag-explain
+      target: outputFileNode-rag-query
+

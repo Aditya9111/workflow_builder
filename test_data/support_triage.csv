@@ -1,0 +1,7 @@
+ticket_id,subject,body
+1,Billing issue with invoice,"Hi, my latest invoice shows an extra charge that I don't recognize. Can you clarify and correct the bill?"
+2,App crashes on login,"Whenever I try to log in, the app throws a 500 error and I get kicked out. This started after the last update."
+3,Question about features,"I'm exploring your product and would like to know if you support exporting reports to Excel on a schedule."
+4,Refund request,"I cancelled my subscription last month but I was still charged this cycle. Please process a refund."
+5,Slow dashboard loading,"The analytics dashboard takes more than 30 seconds to load every time. Is there any ongoing performance issue?"
+6,General feedback,"Overall I really like the UI, but I wish there was a dark mode option in settings."

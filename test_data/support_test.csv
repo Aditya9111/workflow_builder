@@ -1,0 +1,11 @@
+ticket_id,customer_id,issue_type,description,status,priority
+T001,C101,login,Cannot log in - invalid credentials,open,high
+T002,C102,refund,Request refund for duplicate charge,pending,medium
+T003,C103,bug,App crashes on checkout screen,open,high
+T004,C104,account_locked,Account locked after failed login attempts,open,high
+T005,C105,password_reset,Forgot password - need reset link,pending,medium
+T006,C106,billing_dispute,Dispute charge from last month,open,high
+T007,C107,login,Two-factor code not received,open,medium
+T008,C108,bug,Error message when uploading file,pending,high
+T009,C109,refund,Cancel subscription and refund unused period,open,medium
+T010,C110,support,General help with account settings,pending,low

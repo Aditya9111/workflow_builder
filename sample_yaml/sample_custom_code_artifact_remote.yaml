@@ -1,0 +1,82 @@
+workflow:
+  workflow_id: workflow_custom_code_remote_001
+  created_at: 2026-03-03T11:05:00.000Z
+  execution_config:
+    input_config:
+      node_id: customCodeNode-artifact-remote
+      inputs:
+        type: custom code artifact
+        artifact_id: YOUR_ARTIFACT_ID_HERE
+      customcode_config: {}
+      agent_config:
+        agents:
+          - role: Custom Code Analyst
+            goal: Analyse the output of the custom Python function
+            task_description: Provide key insights from the custom function output.
+            expected_output: A short analysis of the function output.
+      output_config:
+        - {}
+
+  nodes:
+    - id: customCodeNode-artifact-remote
+      type: customCodeNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: Custom Python (artifact, remote)
+        configured: true
+        customCodeArtifactConfig:
+          artifactId: YOUR_ARTIFACT_ID_HERE
+          functionName: main
+          mode: remote
+          timeoutSeconds: 60
+          extraArgs:
+            example_arg: "value"
+        draggable: true
+
+    - id: agentNode-custom-remote
+      type: agentNode
+      position:
+        x: 400
+        y: 100
+      data:
+        label: Analyst Agent
+        configured: true
+        customAgentConfig:
+          role: "Custom Code Analyst"
+          goal: Analyse the output of the custom Python function
+          taskDescription: Provide key insights from the custom function output.
+          expectedOutput: "A short analysis of the function output."
+          verbose: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-custom-remote
+      type: outputFileNode
+      position:
+        x: 700
+        y: 100
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/custom_code_remote_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-custom-remote-to-agent
+      source: customCodeNode-artifact-remote
+      target: agentNode-custom-remote
+
+    - id: edge-custom-remote-agent-output
+      source: agentNode-custom-remote
+      target: outputFileNode-custom-remote
+

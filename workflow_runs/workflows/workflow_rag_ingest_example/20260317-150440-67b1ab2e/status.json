@@ -1,0 +1,21 @@
+{
+  "workflow_id": "workflow_rag_ingest_example",
+  "run_id": "20260317-150440-67b1ab2e",
+  "owner_id": "1",
+  "status": "completed",
+  "started_at": "2026-03-17T15:04:40.175799+00:00",
+  "nodes": {
+    "inputNode-rag-docs": {
+      "status": "completed",
+      "started_at": "2026-03-17T15:04:40.180268+00:00",
+      "completed_at": "2026-03-17T15:04:40.183968+00:00",
+      "output_ref": "workflows/workflow_rag_ingest_example/20260317-150440-67b1ab2e/inputNode-rag-docs/output.txt"
+    },
+    "ragIngestNode-docs": {
+      "status": "failed",
+      "started_at": "2026-03-17T15:04:40.187731+00:00",
+      "completed_at": "2026-03-17T15:04:56.831715+00:00",
+      "output_ref": "workflows/workflow_rag_ingest_example/20260317-150440-67b1ab2e/ragIngestNode-docs/output.txt"
+    }
+  }
+}

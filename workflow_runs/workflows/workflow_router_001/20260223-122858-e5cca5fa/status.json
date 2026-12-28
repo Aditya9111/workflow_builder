@@ -1,0 +1,35 @@
+{
+  "workflow_id": "workflow_router_001",
+  "run_id": "20260223-122858-e5cca5fa",
+  "status": "running",
+  "started_at": "2026-02-23T12:28:58.821085+00:00",
+  "nodes": {
+    "csvInputNode-router-001": {
+      "status": "completed",
+      "started_at": "2026-02-23T12:28:58.825295+00:00",
+      "completed_at": "2026-02-23T12:28:58.827630+00:00",
+      "output_ref": "workflows/workflow_router_001/20260223-122858-e5cca5fa/csvInputNode-router-001/output.txt"
+    },
+    "agentNode-router": {
+      "status": "completed",
+      "started_at": "2026-02-23T12:28:58.831256+00:00",
+      "completed_at": "2026-02-23T12:29:03.861712+00:00",
+      "output_ref": "workflows/workflow_router_001/20260223-122858-e5cca5fa/agentNode-router/output.txt"
+    },
+    "agentNode-sales": {
+      "status": "completed",
+      "started_at": "2026-02-23T12:29:03.864356+00:00",
+      "completed_at": "2026-02-23T12:29:07.667308+00:00",
+      "output_ref": "workflows/workflow_router_001/20260223-122858-e5cca5fa/agentNode-sales/output.txt"
+    },
+    "agentNode-support": {
+      "status": "skipped"
+    },
+    "outputFileNode-router-001": {
+      "status": "completed",
+      "started_at": "2026-02-23T12:29:07.671119+00:00",
+      "completed_at": "2026-02-23T12:29:07.674288+00:00",
+      "output_ref": "workflows/workflow_router_001/20260223-122858-e5cca5fa/outputFileNode-router-001/output.txt"
+    }
+  }
+}

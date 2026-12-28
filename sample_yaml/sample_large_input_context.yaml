@@ -1,0 +1,78 @@
+# Large-input context strategies (agentContextConfig)
+#
+# Runs AFTER input guardrails (maxInputBytes) and BEFORE optional RAG.
+# - direct: optional soft cap via contextMaxChars
+# - truncate: hard soft-cap to contextMaxChars (default 8000 if unset)
+# - summarize_then_pass: if text exceeds budget, one summarization LLM call
+# - retrieve_topk: with agentRagConfig.enabled, short excerpt + full upstream as retrieval query
+#
+# Policy hint:
+# - Critical compliance nodes: guardrails.input.onInputTooLarge=block
+# - Summarizers / drafts: onInputTooLarge=truncate + contextStrategy truncate/direct
+
+workflow:
+  workflow_id: workflow_large_input_ctx_001
+  created_at: 2026-04-07T12:00:00.000Z
+  guardrailsProfile: ""
+  execution_config:
+    input_config:
+      node_id: inputNode-large
+      inputs: {}
+      customcode_config: {}
+      agent_config: {}
+      output_config: []
+
+  nodes:
+    - id: inputNode-large
+      type: inputNode
+      position: { x: 80, y: 120 }
+      data:
+        label: Input
+        configured: true
+        inputData:
+          format: text
+          sourceType: local
+          local_path: ./test_data/guardrails_input.txt
+        draggable: true
+
+    - id: agentNode-large-ctx
+      type: agentNode
+      position: { x: 400, y: 120 }
+      data:
+        label: Bounded context agent
+        configured: true
+        agentContextConfig:
+          contextStrategy: direct
+          contextMaxChars: 8000
+        customAgentConfig:
+          role: "Analyst"
+          goal: "Summarize the user content."
+          taskDescription: "Be concise."
+          expectedOutput: "Short summary."
+          verbose: true
+        guardrails:
+          input:
+            maxInputBytes: 200000
+            onInputTooLarge: truncate
+          output:
+            maxOutputChars: 4000
+            onOutputTooLarge: truncate
+        draggable: true
+
+    - id: outputNode-large
+      type: outputFileNode
+      position: { x: 720, y: 120 }
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/large_input_context_out.txt
+        draggable: true
+
+  edges:
+    - id: e1
+      source: inputNode-large
+      target: agentNode-large-ctx
+    - id: e2
+      source: agentNode-large-ctx
+      target: outputNode-large

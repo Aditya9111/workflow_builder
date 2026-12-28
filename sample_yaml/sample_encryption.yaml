@@ -1,0 +1,63 @@
+# Agent output encryption is ENV-driven (not a YAML field):
+#   AGENT_OUTPUT_ENCRYPT_ENABLED=true
+#   AGENT_OUTPUT_ENCRYPT_CALLABLE=test_support.encrypt_stubs:stub_encrypt
+#   AGENT_OUTPUT_DECRYPT_CALLABLE=test_support.encrypt_stubs:stub_decrypt
+# (Replace with your own module:function for production; see README "Optional agent output encryption".)
+#
+# Persisted blobs are prefixed ENC:v1: by the engine; decrypt callable receives the inner payload.
+
+workflow:
+  workflow_id: workflow_sample_agent_encrypt_001
+  created_at: 2026-04-12T12:00:00.000Z
+  execution_config:
+    input_config:
+      node_id: inputNode-enc-demo
+      inputs: {}
+      customcode_config: {}
+      agent_config: {}
+      output_config: []
+
+  nodes:
+    - id: inputNode-enc-demo
+      type: inputNode
+      position: { x: 80, y: 120 }
+      data:
+        label: Input
+        configured: true
+        inputData:
+          format: text
+          sourceType: local
+          local_path: ./test_data/guardrails_input.txt
+        draggable: true
+
+    - id: agentNode-enc-demo
+      type: agentNode
+      position: { x: 400, y: 120 }
+      data:
+        label: Agent (output encrypted at rest when env enabled)
+        configured: true
+        customAgentConfig:
+          role: "Analyst"
+          goal: "Summarize the input in one short paragraph."
+          taskDescription: "Do not echo secrets verbatim; redact if needed."
+          expectedOutput: "Plain paragraph."
+          verbose: true
+        draggable: true
+
+    - id: outputFileNode-enc-demo
+      type: outputFileNode
+      position: { x: 720, y: 120 }
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/sample_agent_encrypt_out.txt
+        draggable: true
+
+  edges:
+    - id: e-in-agent
+      source: inputNode-enc-demo
+      target: agentNode-enc-demo
+    - id: e-agent-out
+      source: agentNode-enc-demo
+      target: outputFileNode-enc-demo

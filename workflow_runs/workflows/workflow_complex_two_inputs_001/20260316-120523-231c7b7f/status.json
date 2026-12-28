@@ -1,0 +1,45 @@
+{
+  "workflow_id": "workflow_complex_two_inputs_001",
+  "run_id": "20260316-120523-231c7b7f",
+  "owner_id": null,
+  "status": "completed",
+  "started_at": "2026-03-16T12:05:23.935735+00:00",
+  "nodes": {
+    "csvInputNode-sales": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:23.940378+00:00",
+      "completed_at": "2026-03-16T12:05:23.943199+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120523-231c7b7f/csvInputNode-sales/output.txt"
+    },
+    "csvInputNode-test": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:23.946447+00:00",
+      "completed_at": "2026-03-16T12:05:23.949279+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120523-231c7b7f/csvInputNode-test/output.txt"
+    },
+    "agentNode-summarise-sales": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:23.953041+00:00",
+      "completed_at": "2026-03-16T12:05:30.661985+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120523-231c7b7f/agentNode-summarise-sales/output.txt"
+    },
+    "agentNode-summarise-test": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:30.664502+00:00",
+      "completed_at": "2026-03-16T12:05:33.630923+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120523-231c7b7f/agentNode-summarise-test/output.txt"
+    },
+    "agentNode-merger": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:33.633095+00:00",
+      "completed_at": "2026-03-16T12:05:37.062330+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120523-231c7b7f/agentNode-merger/output.txt"
+    },
+    "outputFileNode-001": {
+      "status": "completed",
+      "started_at": "2026-03-16T12:05:37.064891+00:00",
+      "completed_at": "2026-03-16T12:05:37.069062+00:00",
+      "output_ref": "workflows/workflow_complex_two_inputs_001/20260316-120523-231c7b7f/outputFileNode-001/output.txt"
+    }
+  }
+}

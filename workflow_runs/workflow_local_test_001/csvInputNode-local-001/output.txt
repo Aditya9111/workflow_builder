@@ -1,0 +1,11 @@
+name,age,city,occupation,salary
+Alice,30,New York,Engineer,120000
+Bob,25,San Francisco,Designer,95000
+Charlie,35,Chicago,Manager,140000
+Diana,28,Austin,Data Scientist,115000
+Eve,32,Seattle,Product Manager,130000
+Frank,40,Denver,Director,160000
+Grace,27,Boston,Analyst,85000
+Hank,33,Portland,Developer,110000
+Ivy,29,Miami,Marketing Lead,100000
+Jack,38,Los Angeles,VP of Sales,155000

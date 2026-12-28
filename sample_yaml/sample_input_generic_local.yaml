@@ -1,0 +1,79 @@
+workflow:
+  workflow_id: workflow_generic_local_001
+  created_at: 2026-03-03T10:00:00.000Z
+  execution_config:
+    input_config:
+      node_id: csvInputNode-generic-local
+      inputs:
+        type: local excel
+        local_path: ./test_data/test.xlsx
+      customcode_config: {}
+      agent_config:
+        agents:
+          - role: Summariser Agent
+            goal: Summarise the data from the Excel file
+            task_description: Provide a crisp summary of the Excel data in 5 lines.
+            expected_output: Summary of the data in the Excel file
+      output_config:
+        - {}
+
+  nodes:
+    - id: csvInputNode-generic-local
+      type: inputNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: Generic Input (local Excel)
+        configured: true
+        inputData:
+          format: excel
+          sourceType: local
+          local_path: ./test_data/test.xlsx
+        draggable: true
+
+    - id: agentNode-summariser-generic-local
+      type: agentNode
+      position:
+        x: 400
+        y: 100
+      data:
+        label: Summariser Agent
+        configured: true
+        customAgentConfig:
+          role: "Summariser Agent"
+          goal: Summarise the data from the Excel file
+          taskDescription: Provide a crisp summary of the Excel data in 5 lines.
+          expectedOutput: "Summary of the data in the Excel file"
+          verbose: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-generic-local
+      type: outputFileNode
+      position:
+        x: 700
+        y: 100
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/generic_local_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-generic-local-input-agent
+      source: csvInputNode-generic-local
+      target: agentNode-summariser-generic-local
+
+    - id: edge-generic-local-agent-output
+      source: agentNode-summariser-generic-local
+      target: outputFileNode-generic-local
+

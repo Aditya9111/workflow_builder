@@ -1,0 +1,1 @@
+The dataset features 10 individuals with details on names, ages, cities, occupations, and salaries. Ages range from 25 to 40 years. Occupations include Engineer, Designer, Manager, and Director. Salaries span from $85,000 to $160,000, with the top salary for a Director in Denver. Cities include New York, San Francisco, and Los Angeles.

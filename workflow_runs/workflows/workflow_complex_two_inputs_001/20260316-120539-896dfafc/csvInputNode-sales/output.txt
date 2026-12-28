@@ -1,0 +1,11 @@
+product,quantity,revenue,region
+Widget A,120,2400,North
+Widget B,85,1700,South
+Gadget X,200,6000,East
+Gadget Y,45,1350,West
+Service Pkg,30,4500,North
+Service Pkg,22,3300,South
+Widget A,90,1800,East
+Gadget X,110,3300,West
+Widget B,60,1200,North
+Gadget Y,70,2100,South

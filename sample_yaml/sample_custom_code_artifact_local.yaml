@@ -1,0 +1,83 @@
+workflow:
+  workflow_id: workflow_custom_code_local_001
+  created_at: 2026-03-03T11:00:00.000Z
+  execution_config:
+    input_config:
+      node_id: customCodeNode-artifact-local
+      inputs:
+        type: custom code artifact
+        artifact_id: YOUR_ARTIFACT_ID_HERE
+      customcode_config: {}
+      agent_config:
+        agents:
+          - role: Custom Code Summariser
+            goal: Summarise the output of the custom Python function
+            task_description: Provide a short summary of the custom function output.
+            expected_output: A concise summary of the function output.
+      output_config:
+        - {}
+
+  nodes:
+    - id: customCodeNode-artifact-local
+      type: customCodeNode
+      position:
+        x: 100
+        y: 100
+      data:
+        label: Custom Python (artifact, local)
+        configured: true
+        customCodeArtifactConfig:
+          localPath: ./test_data/custom_code_transform_example.py
+          artifactId: local-demo-artifact
+          functionName: main
+          mode: local
+          timeoutSeconds: 30
+          extraArgs:
+            example_arg: 123
+        draggable: true
+
+    - id: agentNode-custom-local
+      type: agentNode
+      position:
+        x: 400
+        y: 100
+      data:
+        label: Summariser Agent
+        configured: true
+        customAgentConfig:
+          role: "Custom Code Summariser"
+          goal: Summarise the output of the custom Python function
+          taskDescription: Provide a short summary of the custom function output.
+          expectedOutput: "A concise summary of the function output."
+          verbose: true
+        csvContextConfig:
+          useCSVContext: false
+          csvFile: null
+          fileName: ""
+          contextInfluence: medium
+          contextFormat: summary
+          maxContextRows: 100
+          customContextPrompt: ""
+        draggable: true
+
+    - id: outputFileNode-custom-local
+      type: outputFileNode
+      position:
+        x: 700
+        y: 100
+      data:
+        label: Output
+        configured: true
+        outputFileConfig:
+          filePath: ./workflow_runs/custom_code_local_output.txt
+        draggable: true
+
+  edges:
+    - id: edge-custom-local-to-agent
+      source: customCodeNode-artifact-local
+      target: agentNode-custom-local
+
+    - id: edge-custom-local-agent-output
+      source: agentNode-custom-local
+      target: outputFileNode-custom-local
+

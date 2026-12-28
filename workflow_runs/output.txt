@@ -1,0 +1,17 @@
+Here is a summary of the current open support tickets:
+
+1. **Login Issues:**
+   - **T001:** Customer C101 is experiencing login issues due to invalid credentials. This is a high-priority ticket.
+   - **T007:** Customer C107 has not received the two-factor authentication code. This is a medium-priority ticket.
+
+2. **Account Issues:**
+   - **T004:** Customer C104's account is locked after failed login attempts. This is a high-priority ticket.
+
+3. **Bug Reports:**
+   - **T003:** Customer C103 reports that the app crashes on the checkout screen. This is a high-priority ticket.
+
+4. **Billing and Refunds:**
+   - **T006:** Customer C106 is disputing a charge from last month. This is a high-priority ticket.
+   - **T009:** Customer C109 wants to cancel their subscription and receive a refund for the unused period. This is a medium-priority ticket.
+
+Please prioritize addressing the high-priority tickets to ensure customer satisfaction and resolve critical issues promptly.
